@@ -1,0 +1,163 @@
+
+:root{
+    --primary-color:#2563eb;
+    --background-color:#f8fafc;
+    --text-color:#333333;
+    --accent-color:#10b981;
+}
+
+ 
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background-color:var(--background-color);
+    color:var(--text-color);
+}
+
+ 
+#home{
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+    color:white;
+    padding:80px 40px;
+    text-align:center;
+}
+ 
+section{
+    height:100vh;
+    text-align:center;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background-color:var(--primary-color);
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+    margin:0;
+    padding:0;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:all 0.3s ease;
+}
+
+nav a:hover{
+    color:var(--accent-color);
+}
+ 
+h1{
+    color:var(--primary-color);
+    font-weight:700;
+    animation:fadeIn 2s;
+}
+
+h2,h3{
+    color:var(--primary-color);
+    font-weight:600;
+}
+
+p{
+    font-weight:400;
+}
+
+ 
+#skills{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    padding:40px;
+}
+
+ 
+#projects{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    padding:40px;
+}
+
+ 
+.card{
+    background-color:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    width:300px;
+    transition:all 0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+ 
+button{
+    background-color:var(--accent-color);
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+button:hover{
+    background-color:darkgreen;
+    transform:translateY(-4px);
+}
+
+ 
+input:focus,
+textarea:focus{
+    border:2px solid var(--primary-color);
+    outline:none;
+}
+
+ 
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    #skills{
+        flex-direction:column;
+    }
+
+    #projects{
+        flex-direction:column;
+    }
+
+    .card{
+        width:100%;
+    }
+
+}
