@@ -1,121 +1,311 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio</title>
+
+<title>Student Registration Form</title>
+
 <style>
+
 body{
-font-family:Arial;
-margin:0;
-background:#f4f4f4
+    font-family:Arial;
+    background:#f2f2f2;
 }
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#333;
-padding:15px
+
+h1{
+    text-align:center;
 }
-nav h2{
-color:#fff;
-margin:0
+
+form{
+    width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
 }
-nav ul{
-display:flex;
-list-style:none;
-padding:0;
-margin:0
+
+label{
+    font-weight:bold;
 }
-nav li{
-margin-left:15px
+
+input,select{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:10px;
 }
-nav a{
-color:#fff;
-text-decoration:none
+
+.gender{
+    width:auto;
 }
-section{
-padding:40px
+
+span{
+    color:red;
+    font-size:14px;
 }
-#home{
-text-align:center
+
+button{
+    width:100%;
+    padding:10px;
+    background:blue;
+    color:white;
+    border:none;
+    cursor:pointer;
 }
-img{
-width:180px;
-border-radius:50%
+
+button:hover{
+    background:green;
 }
-.skills,.projects,.education{
-display:flex;
-flex-wrap:wrap;
-gap:15px
-}
-.card{background:#fff;padding:15px;border-radius:8px;flex:1;min-width:180px;box-shadow:0 0 5px #aaa}
-form{max-width:500px}
-input,textarea{width:100%;padding:8px;margin:6px 0}
-span{color:red;font-size:13px}
-button{padding:10px 18px;background:#0077cc;color:#fff;border:none}
-footer{text-align:center;background:#333;color:#fff;padding:20px}
-@media(max-width:768px){nav{flex-direction:column}nav ul{flex-direction:column}.skills,.projects,.education{flex-direction:column}}
+
 </style>
+
 </head>
+
 <body>
-<nav><h2>My Portfolio</h2><ul>
-<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
-<section id="home">
-<img src="beach.jpg" alt="Profile">
-<h1>Puppala Jyothi Sravani Lakshmi</h1>
-<p>III B.Tech Information Technology | ANITS</p>
-</section>
+<h1>Student Registration Form</h1>
 
-<section id="about"><h2>About Me</h2><p>I am passionate about web development and software engineering.</p></section>
-
-<section id="skills"><h2>Skills</h2><div class="skills">
-<div class="card">HTML</div><div class="card">CSS</div><div class="card">JavaScript</div><div class="card">Python</div><div class="card">Java</div><div class="card">DSA</div>
-</div></section>
-
-<section id="education"><h2>Education</h2><div class="education">
-<div class="card"><h3>B.Tech</h3><p>ANITS - IT</p></div>
-<div class="card"><h3>Intermediate</h3><p>MPC</p></div>
-<div class="card"><h3>SSC</h3><p>School Education</p></div>
-</div></section>
-
-<section id="projects"><h2>Projects</h2><div class="projects">
-<div class="card"><h3>Portfolio</h3><p>Responsive portfolio website.</p></div>
-<div class="card"><h3>Registration Form</h3><p>HTML CSS JS validation.</p></div>
-<div class="card"><h3>To-Do List</h3><p>Task management using JS.</p></div>
-</div></section>
-
-<section id="contact">
-<h2>Contact</h2>
 <form onsubmit="return validateForm()">
-<label>Name</label><input id="name"><span id="nameError"></span>
-<label>Email</label><input id="email"><span id="emailError"></span>
-<label>Subject</label><input id="subject"><span id="subjectError"></span>
-<label>Message</label><textarea id="message"></textarea><span id="messageError"></span><br>
-<button type="submit">Submit</button>
-</form>
-</section>
 
-<footer>
-<p>GitHub | LinkedIn | Instagram</p>
-<p>&copy; 2026 Puppala Jyothi Sravani Lakshmi</p>
-</footer>
+<label>Full Name</label>
+<input type="text" id="name">
+<span id="nameError"></span>
+
+<br><br>
+
+<label>Roll Number</label>
+<input type="text" id="roll">
+<span id="rollError"></span>
+
+<br><br>
+
+<label>Email ID</label>
+<input type="text" id="email">
+<span id="emailError"></span>
+
+<br><br>
+
+<label>Mobile Number</label>
+<input type="text" id="mobile">
+<span id="mobileError"></span>
+
+<br><br>
+
+<label>Password</label>
+<input type="password" id="password">
+<span id="passwordError"></span>
+
+<br><br>
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword">
+<span id="confirmError"></span>
+
+<br><br>
+
+<label>Gender</label>
+
+<br>
+
+<input type="radio" name="gender" value="Male" class="gender">Male
+
+<input type="radio" name="gender" value="Female" class="gender">Female
+
+<input type="radio" name="gender" value="Other" class="gender">Other
+
+<br>
+
+<span id="genderError"></span>
+
+<br><br>
+
+<label>Department</label>
+
+<select id="department">
+
+<option value="">Select Department</option>
+
+<option>CSE</option>
+<option>IT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>Mechanical</option>
+
+</select>
+
+<span id="departmentError"></span>
+
+<br><br>
+
+<label>Date of Birth</label>
+
+<input type="date" id="dob">
+
+<span id="dobError"></span>
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
 
 <script>
+
 function validateForm(){
-nameError.innerHTML="";emailError.innerHTML="";subjectError.innerHTML="";messageError.innerHTML="";
+
+    //Before writing a new message, you erase the board.
+document.getElementById("nameError").innerHTML="";
+document.getElementById("rollError").innerHTML="";
+document.getElementById("emailError").innerHTML="";
+document.getElementById("mobileError").innerHTML="";
+document.getElementById("passwordError").innerHTML="";
+document.getElementById("confirmError").innerHTML="";
+document.getElementById("genderError").innerHTML="";
+document.getElementById("departmentError").innerHTML="";
+document.getElementById("dobError").innerHTML="";
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+let email=document.getElementById("email").value;
+let mobile=document.getElementById("mobile").value;
+let password=document.getElementById("password").value;
+let confirm=document.getElementById("confirmPassword").value;
+let department=document.getElementById("department").value;
+let dob=document.getElementById("dob").value;
+
 let valid=true;
-let name=document.getElementById("name").value.trim();
-let email=document.getElementById("email").value.trim();
-let subject=document.getElementById("subject").value.trim();
-let message=document.getElementById("message").value.trim();
-if(name==""){nameError.innerHTML="Name cannot be empty";valid=false;}
-if(email.indexOf("@")==-1||email.indexOf(".")==-1){emailError.innerHTML="Enter valid email";valid=false;}
-if(subject.length<5){subjectError.innerHTML="Subject should contain at least 5 characters";valid=false;}
-if(message.length<20){messageError.innerHTML="Message should contain at least 20 characters";valid=false;}
-if(valid){alert("Message Sent Successfully");}
-return valid;
+
+
+if(name==""){
+document.getElementById("nameError").innerHTML="Full Name cannot be empty";
+valid=false;
 }
+
+ 
+
+if(roll==""){
+document.getElementById("rollError").innerHTML="Roll Number cannot be empty";
+valid=false;
+}
+else{
+
+for(let i=0;i<roll.length;i++){
+
+let ch=roll[i];
+
+if(!((ch>='A' && ch<='Z') || (ch>='a' && ch<='z') || (ch>='0' && ch<='9'))){
+
+document.getElementById("rollError").innerHTML="Only letters and numbers are allowed";
+
+valid=false;
+
+break;
+
+}
+
+}
+
+}
+
+  
+
+if(email==""){
+document.getElementById("emailError").innerHTML="Email cannot be empty";
+valid=false;
+}
+else if(email.indexOf("@")==-1 || email.indexOf(".")==-1){
+
+document.getElementById("emailError").innerHTML="Enter a valid Email";
+
+valid=false;
+
+}
+
+  
+
+if(mobile.length!=10 || isNaN(mobile)){
+
+document.getElementById("mobileError").innerHTML="Enter exactly 10 digits";
+
+valid=false;
+
+}
+ 
+
+if(password.length<8){
+
+document.getElementById("passwordError").innerHTML="Password must be at least 8 characters";
+
+valid=false;
+
+}
+
+ 
+
+if(password!=confirm){
+
+document.getElementById("confirmError").innerHTML="Passwords do not match";
+
+valid=false;
+
+}
+
+ 
+
+let gender=document.getElementsByName("gender");
+
+let selected=false;
+
+for(let i=0;i<gender.length;i++){
+
+if(gender[i].checked){
+
+selected=true;
+
+}
+
+}
+
+if(selected==false){
+
+document.getElementById("genderError").innerHTML="Please select Gender";
+
+valid=false;
+
+}
+
+ 
+
+if(department==""){
+
+document.getElementById("departmentError").innerHTML="Please select Department";
+
+valid=false;
+
+}
+
+ 
+
+if(dob==""){
+
+document.getElementById("dobError").innerHTML="Please select Date of Birth";
+
+valid=false;
+
+}
+
+ 
+
+if(valid){
+
+alert("Registration Successful");
+
+}
+
+return valid;
+
+}
+
 </script>
-</body></html>
+
+</body>
+</html>
